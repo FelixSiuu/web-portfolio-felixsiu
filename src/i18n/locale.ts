@@ -8,6 +8,14 @@ export function isLocale(value: unknown): value is Locale {
   return typeof value === 'string' && locales.some((locale) => locale === value)
 }
 
+// Path prefixes match case-insensitively, and "_" is treated as "-".
+// `zh_HK` and `ZH-hk` both resolve to the canonical locale `zh-HK`.
+export function matchLocale(value: unknown): Locale | null {
+  if (typeof value !== 'string') return null
+  const key = value.replace(/_/g, '-').toLowerCase()
+  return locales.find((locale) => locale.toLowerCase() === key) ?? null
+}
+
 export function resolveLocale(locale?: Locale | null): Locale {
   return locale ?? defaultLocale
 }

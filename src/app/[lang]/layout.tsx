@@ -5,7 +5,7 @@ import '../globals.css'
 import ContactMessageForm from '@/components/contactMessageForm'
 import SiteFooter from '@/components/siteFooter'
 import { getDictionary } from '@/i18n/dictionary'
-import { isLocale, locales } from '@/i18n/locale'
+import { locales, matchLocale, type Locale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 
 const playfairDisplayHeading = Playfair_Display({ subsets: ['latin'], variable: '--font-heading' })
@@ -40,10 +40,16 @@ export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }))
 }
 
-export async function generateMetadata({ params }: LocaleLayoutProps): Promise<Metadata> {
+async function localeFromParams(params: LocaleLayoutProps['params']): Promise<Locale> {
   const { lang } = await params
-  if (!isLocale(lang)) notFound()
-  const dictionary = getDictionary(lang)
+  const locale = matchLocale(lang)
+  if (!locale) notFound()
+  return locale
+}
+
+export async function generateMetadata({ params }: LocaleLayoutProps): Promise<Metadata> {
+  const locale = await localeFromParams(params)
+  const dictionary = getDictionary(locale)
 
   return {
     title: dictionary.metadata.siteTitle,
@@ -52,15 +58,14 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
 }
 
 export default async function RootLayout({ children, params }: LocaleLayoutProps) {
-  const { lang } = await params
-  if (!isLocale(lang)) notFound()
+  const locale = await localeFromParams(params)
 
   return (
-    <html lang={lang} className={cn('h-full', 'antialiased', geistSans.variable, geistMono.variable, 'font-sans', notoSans.variable, notoSansSC.variable, playfairDisplayHeading.variable)}>
+    <html lang={locale} className={cn('h-full', 'antialiased', geistSans.variable, geistMono.variable, 'font-sans', notoSans.variable, notoSansSC.variable, playfairDisplayHeading.variable)}>
       <body className="flex min-h-full flex-col">
         <div className="portfolio-page-bg flex min-h-full flex-1 flex-col">
           {children}
-          <SiteFooter messageForm={<ContactMessageForm locale={lang} />} />
+          <SiteFooter messageForm={<ContactMessageForm locale={locale} />} />
         </div>
       </body>
     </html>
