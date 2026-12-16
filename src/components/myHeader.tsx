@@ -6,11 +6,10 @@ import AboutMe from './aboutMe'
 import { Mail, Phone } from 'lucide-react'
 import { aboutService, avatarService, contactService } from '@/services/myInfo.service'
 import { getDictionary } from '@/i18n/dictionary'
-import { resolveLocale } from '@/i18n/locale'
-
-const dictionary = getDictionary(resolveLocale())
+import { getPathLocale } from '@/i18n/path-locale'
 
 export default async function MyHeader() {
+  const dictionary = getDictionary(await getPathLocale())
   const [contactResponse, avatarResponse, aboutResponse] = await Promise.all([contactService.getContact(), avatarService.getAvatar(), aboutService.getAboutMe()])
 
   const contact = contactResponse.isSuccess ? contactResponse.data : null

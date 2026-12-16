@@ -3,11 +3,10 @@ import { coreSkillsService } from '@/services/myInfo.service'
 import { mapToSkillGroups } from '@/features/skills/domain/skill-group.model'
 import SkillGroupCard from '@/features/skills/ui/skill-group-card'
 import { getDictionary } from '@/i18n/dictionary'
-import { resolveLocale } from '@/i18n/locale'
-
-const dictionary = getDictionary(resolveLocale())
+import { getPathLocale } from '@/i18n/path-locale'
 
 export default async function SkillMatrixSection() {
+  const dictionary = getDictionary(await getPathLocale())
   const response = await coreSkillsService.getCoreSkills()
 
   if (!response.isSuccess) return <SectionUnavailable>{dictionary.unavailable.skills}</SectionUnavailable>

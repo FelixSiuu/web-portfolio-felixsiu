@@ -1,8 +1,6 @@
 import Link from 'next/link'
 import { getDictionary } from '@/i18n/dictionary'
-import { resolveLocale } from '@/i18n/locale'
-
-const dictionary = getDictionary(resolveLocale())
+import { getPathLocale } from '@/i18n/path-locale'
 
 export type BreadcrumbItem = {
   label: string
@@ -11,7 +9,9 @@ export type BreadcrumbItem = {
 
 const linkClassName = 'font-medium text-black underline decoration-zinc-300 underline-offset-4 transition hover:text-zinc-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950'
 
-export default function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
+export default async function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
+  const dictionary = getDictionary(await getPathLocale())
+
   return (
     <nav aria-label={dictionary.breadcrumbs.label}>
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[var(--portfolio-ink-soft)]">

@@ -1,7 +1,6 @@
+import type { Dictionary } from '@/i18n/en'
 import { getDictionary } from '@/i18n/dictionary'
-import { resolveLocale } from '@/i18n/locale'
-
-const dictionary = getDictionary(resolveLocale())
+import { getPathLocale } from '@/i18n/path-locale'
 
 const PLACEHOLDER_SRC = '/images/project-placeholder-image.jpg'
 
@@ -16,7 +15,7 @@ type ProjectCoverProps = {
 
 const trimmed = (value: string | null | undefined): string => value?.trim() ?? ''
 
-export const resolveProjectCover = (heroImage: ProjectImageVo | null | undefined, title: string) => {
+export const resolveProjectCover = (heroImage: ProjectImageVo | null | undefined, title: string, dictionary: Dictionary) => {
   const url = trimmed(heroImage?.url)
   if (!url) {
     return { src: PLACEHOLDER_SRC, alt: dictionary.projects.coverPlaceholderAlt, caption: null as string | null }
@@ -30,8 +29,9 @@ export const resolveProjectCover = (heroImage: ProjectImageVo | null | undefined
   }
 }
 
-export default function ProjectCover({ heroImage, title, fit, loading = 'eager', showCaption = false, className }: ProjectCoverProps) {
-  const cover = resolveProjectCover(heroImage, title)
+export default async function ProjectCover({ heroImage, title, fit, loading = 'eager', showCaption = false, className }: ProjectCoverProps) {
+  const dictionary = getDictionary(await getPathLocale())
+  const cover = resolveProjectCover(heroImage, title, dictionary)
 
   return (
     <div className={className}>

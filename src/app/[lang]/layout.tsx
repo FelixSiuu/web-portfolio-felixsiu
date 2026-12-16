@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono, Noto_Sans, Noto_Sans_SC, Playfair_Display } from 'next/font/google'
-import './globals.css'
+import { notFound } from 'next/navigation'
+import '../globals.css'
 import ContactMessageForm from '@/components/contactMessageForm'
 import SiteFooter from '@/components/siteFooter'
 import { getDictionary } from '@/i18n/dictionary'
-import { resolveLocale } from '@/i18n/locale'
+import { isLocale, locales } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 
 const playfairDisplayHeading = Playfair_Display({ subsets: ['latin'], variable: '--font-heading' })
@@ -30,25 +31,36 @@ const geistMono = Geist_Mono({
   subsets: ['latin']
 })
 
-const locale = resolveLocale()
-const dictionary = getDictionary(locale)
-
-export const metadata: Metadata = {
-  title: dictionary.metadata.siteTitle,
-  description: dictionary.metadata.siteDescription
+type LocaleLayoutProps = {
+  children: React.ReactNode
+  params: Promise<{ lang: string }>
 }
 
-export default function RootLayout({
-  children
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export async function generateStaticParams() {
+  return locales.map((lang) => ({ lang }))
+}
+
+export async function generateMetadata({ params }: LocaleLayoutProps): Promise<Metadata> {
+  const { lang } = await params
+  if (!isLocale(lang)) notFound()
+  const dictionary = getDictionary(lang)
+
+  return {
+    title: dictionary.metadata.siteTitle,
+    description: dictionary.metadata.siteDescription
+  }
+}
+
+export default async function RootLayout({ children, params }: LocaleLayoutProps) {
+  const { lang } = await params
+  if (!isLocale(lang)) notFound()
+
   return (
-    <html lang={locale} className={cn('h-full', 'antialiased', geistSans.variable, geistMono.variable, 'font-sans', notoSans.variable, notoSansSC.variable, playfairDisplayHeading.variable)}>
+    <html lang={lang} className={cn('h-full', 'antialiased', geistSans.variable, geistMono.variable, 'font-sans', notoSans.variable, notoSansSC.variable, playfairDisplayHeading.variable)}>
       <body className="flex min-h-full flex-col">
         <div className="portfolio-page-bg flex min-h-full flex-1 flex-col">
           {children}
-          <SiteFooter messageForm={<ContactMessageForm />} />
+          <SiteFooter messageForm={<ContactMessageForm locale={lang} />} />
         </div>
       </body>
     </html>

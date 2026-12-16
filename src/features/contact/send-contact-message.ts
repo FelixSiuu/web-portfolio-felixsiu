@@ -5,18 +5,13 @@ import { unstable_rethrow } from 'next/navigation'
 import { initialContactMessageState, readContactMessageInput, validateContactMessage, type ContactMessageFormState } from '@/features/contact/contact-message'
 import { postContactMessage } from '@/features/contact/post-contact-message'
 import { getDictionary } from '@/i18n/dictionary'
-import { resolveLocale } from '@/i18n/locale'
-
-const dictionary = getDictionary(resolveLocale())
-
-const unavailableState = (): ContactMessageFormState => ({
-  ...initialContactMessageState,
-  status: 'error',
-  formMessage: dictionary.contactForm.sendFailed
-})
+import { defaultLocale, isLocale } from '@/i18n/locale'
 
 export async function sendContactMessage(_previous: ContactMessageFormState, formData: FormData): Promise<ContactMessageFormState> {
-  const validation = validateContactMessage(readContactMessageInput(formData))
+  const submittedLocale = formData.get('locale')
+  const locale = isLocale(submittedLocale) ? submittedLocale : defaultLocale
+  const dictionary = getDictionary(locale)
+  const validation = validateContactMessage(readContactMessageInput(formData), locale)
   if (!validation.ok) {
     return {
       ...initialContactMessageState,
@@ -56,9 +51,17 @@ export async function sendContactMessage(_previous: ContactMessageFormState, for
       }
     }
 
-    return unavailableState()
+    return {
+      ...initialContactMessageState,
+      status: 'error',
+      formMessage: dictionary.contactForm.sendFailed
+    }
   } catch (error) {
     unstable_rethrow(error)
-    return unavailableState()
+    return {
+      ...initialContactMessageState,
+      status: 'error',
+      formMessage: dictionary.contactForm.sendFailed
+    }
   }
 }

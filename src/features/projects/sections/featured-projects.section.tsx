@@ -2,11 +2,10 @@ import SectionUnavailable from '@/components/section-unavailable'
 import { projectsContent } from '@/features/projects/content/projects.content'
 import ProjectCard from '@/features/projects/ui/project-card'
 import { getDictionary } from '@/i18n/dictionary'
-import { resolveLocale } from '@/i18n/locale'
-
-const dictionary = getDictionary(resolveLocale())
+import { getPathLocale } from '@/i18n/path-locale'
 
 export default async function FeaturedProjectsSection() {
+  const dictionary = getDictionary(await getPathLocale())
   const { items, unavailable } = await projectsContent.getFeaturedList()
 
   if (unavailable) return <SectionUnavailable>{dictionary.unavailable.featuredProjects}</SectionUnavailable>

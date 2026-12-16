@@ -4,17 +4,16 @@ import SectionUnavailable from '@/components/section-unavailable'
 import { getProjectPath, projectsContent, type ProjectDetailResult } from '@/features/projects/content/projects.content'
 import ProjectCover from '@/features/projects/ui/project-cover'
 import { getDictionary } from '@/i18n/dictionary'
-import { resolveLocale } from '@/i18n/locale'
+import { localePath } from '@/i18n/locale'
+import { getPathLocale } from '@/i18n/path-locale'
 import type { Metadata } from 'next'
 import { cache } from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 
-const dictionary = getDictionary(resolveLocale())
-
 type ProjectDetailPageProps = {
-  params: Promise<{ slug: string }>
+  params: Promise<{ lang: string; slug: string }>
 }
 
 const getProjectBySlug = cache(async (slug: string): Promise<ProjectDetailResult> => {
@@ -23,6 +22,7 @@ const getProjectBySlug = cache(async (slug: string): Promise<ProjectDetailResult
 
 export async function generateMetadata({ params }: ProjectDetailPageProps): Promise<Metadata> {
   const { slug } = await params
+  const dictionary = getDictionary(await getPathLocale())
   const result = await getProjectBySlug(slug)
 
   if (result.status === 'ok') {
@@ -45,6 +45,8 @@ export async function generateMetadata({ params }: ProjectDetailPageProps): Prom
 
 async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
   const { slug } = await params
+  const locale = await getPathLocale()
+  const dictionary = getDictionary(locale)
   const [result, related] = await Promise.all([getProjectBySlug(slug), projectsContent.getFeaturedList()])
 
   if (result.status === 'missing') notFound()
@@ -52,12 +54,12 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
   if (result.status === 'unavailable') {
     return (
       <article className="mx-auto w-full max-w-5xl space-y-8">
-        <Breadcrumb items={[{ label: dictionary.breadcrumbs.home, href: '/' }, { label: dictionary.breadcrumbs.projects, href: '/projects' }, { label: dictionary.breadcrumbs.projectUnavailable }]} />
+        <Breadcrumb items={[{ label: dictionary.breadcrumbs.home, href: localePath(locale, '/') }, { label: dictionary.breadcrumbs.projects, href: localePath(locale, '/projects') }, { label: dictionary.breadcrumbs.projectUnavailable }]} />
         <section className="portfolio-surface p-7 md:p-10">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--portfolio-ink-soft)]">{dictionary.projects.caseStudy}</p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--portfolio-ink-strong)]">{dictionary.projects.unavailableTitle}</h1>
           <SectionUnavailable className="mt-4">{dictionary.unavailable.project}</SectionUnavailable>
-          <Link href="/projects" className="mt-6 inline-block rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-900 hover:bg-zinc-100">
+          <Link href={localePath(locale, '/projects')} className="mt-6 inline-block rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-900 hover:bg-zinc-100">
             {dictionary.projects.backToProjects}
           </Link>
         </section>
@@ -73,7 +75,7 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
 
   return (
     <article className="mx-auto w-full max-w-5xl space-y-8">
-      <Breadcrumb items={[{ label: dictionary.breadcrumbs.home, href: '/' }, { label: dictionary.breadcrumbs.projects, href: '/projects' }, { label: project.name }]} />
+      <Breadcrumb items={[{ label: dictionary.breadcrumbs.home, href: localePath(locale, '/') }, { label: dictionary.breadcrumbs.projects, href: localePath(locale, '/projects') }, { label: project.name }]} />
       <section className="portfolio-surface p-7 md:p-10">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--portfolio-ink-soft)]">{dictionary.projects.caseStudy}</p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--portfolio-ink-strong)] md:text-5xl">{project.name}</h1>
@@ -129,7 +131,7 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
               {dictionary.projects.sourceCode}
             </a>
           )}
-          <Link href="/projects" className="rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-900 hover:bg-zinc-100">
+          <Link href={localePath(locale, '/projects')} className="rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-900 hover:bg-zinc-100">
             {dictionary.projects.backToProjects}
           </Link>
         </div>
@@ -142,7 +144,7 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
         ) : (
           <div className="mt-3 flex flex-wrap gap-2">
             {relatedItems.map((item) => (
-              <Link key={item.slug} href={getProjectPath(item.slug)} className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs text-zinc-700 hover:bg-zinc-100">
+              <Link key={item.slug} href={getProjectPath(locale, item.slug)} className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs text-zinc-700 hover:bg-zinc-100">
                 {item.name}
               </Link>
             ))}

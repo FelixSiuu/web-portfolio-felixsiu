@@ -5,14 +5,16 @@ import MyHeader from '@/components/myHeader'
 import SectionTitle from '@/components/sectionTitle'
 import WorkingStyle from '@/components/workingStyle'
 import { getDictionary } from '@/i18n/dictionary'
-import { resolveLocale } from '@/i18n/locale'
+import { localePath } from '@/i18n/locale'
+import { getPathLocale } from '@/i18n/path-locale'
 import ExperienceSnapshotSection from '@/features/experience/sections/experience-snapshot.section'
 import FeaturedProjectsSection from '@/features/projects/sections/featured-projects.section'
 import SkillMatrixSection from '@/features/skills/sections/skill-matrix.section'
 
-const dictionary = getDictionary(resolveLocale())
+export default async function HomeV2Page() {
+  const locale = await getPathLocale()
+  const dictionary = getDictionary(locale)
 
-export default function HomeV2Page() {
   return (
     <main className="relative flex-1 overflow-hidden px-4 py-12 md:py-16">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-y-14">
@@ -42,7 +44,7 @@ export default function HomeV2Page() {
         <section id="featured-projects" className="space-y-4">
           <div className="flex justify-between items-center">
             <SectionTitle>{dictionary.sections.featuredProjects}</SectionTitle>
-            <Link href="/projects" className=" underline decoration-zinc-300 underline-offset-4 text-sm font-medium text-black transition hover:text-zinc-600">
+            <Link href={localePath(locale, '/projects')} className=" underline decoration-zinc-300 underline-offset-4 text-sm font-medium text-black transition hover:text-zinc-600">
               {dictionary.sections.viewMore}
             </Link>
           </div>
