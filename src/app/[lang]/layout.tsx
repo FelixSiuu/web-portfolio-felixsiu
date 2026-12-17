@@ -5,7 +5,8 @@ import { Suspense } from 'react'
 import '../globals.css'
 import ContactMessageForm from '@/components/contactMessageForm'
 import SiteFooter from '@/components/siteFooter'
-import SiteNav, { SiteNavFallback } from '@/components/siteNav'
+import { SiteNavFallback } from '@/components/siteNav'
+import SiteNavWithContact from '@/components/siteNavWithContact'
 import { getDictionary } from '@/i18n/dictionary'
 import { locales, matchLocale, type Locale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
@@ -67,7 +68,7 @@ export default async function RootLayout({ children, params }: LocaleLayoutProps
       <body className="flex min-h-full flex-col">
         <div className="portfolio-page-bg flex min-h-full flex-1 flex-col pt-16">
           <Suspense fallback={<SiteNavFallback locale={locale} />}>
-            <SiteNav locale={locale} />
+            <SiteNavWithContact locale={locale} />
           </Suspense>
           {children}
           <SiteFooter messageForm={<ContactMessageForm locale={locale} />} />

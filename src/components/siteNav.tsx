@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useContext, useEffect, useRef, useState, type MouseEvent } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
+import { DisplayNameContext } from '@/components/displayNameContext'
 import { getDictionary } from '@/i18n/dictionary'
 import { localeNativeName, locales, type Locale } from '@/i18n/locale'
 import { isOverviewPath, isProjectsPath, localizedHref, switchLocalePath } from '@/i18n/nav-path'
@@ -44,6 +45,7 @@ function LanguageChoice({ item, locale, href, variant, onNavigate }: { item: Loc
 
 function SiteNavView({ locale, pathname }: { locale: Locale; pathname: string | null }) {
   const router = useRouter()
+  const displayName = useContext(DisplayNameContext)
   const dictionary = getDictionary(locale)
   const panelRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -176,7 +178,7 @@ function SiteNavView({ locale, pathname }: { locale: Locale; pathname: string | 
       <div className="hidden bg-white md:block">
         <div className="w-full max-w-6xl mx-auto h-16 grid-cols-[1fr_auto_1fr] items-center px-4 grid">
           <Link href={overviewHref} className={cn('justify-self-start text-[15px] font-bold tracking-tight text-zinc-950', focusRing)} onClick={closeMenus}>
-            Siu Chi Fai
+            {displayName}
           </Link>
 
           <nav aria-label={dictionary.nav.primary} className="flex items-center gap-1">
@@ -222,7 +224,7 @@ function SiteNavView({ locale, pathname }: { locale: Locale; pathname: string | 
             <NavIcon src="/images/icon_menu.svg" width={16} height={16} className='size-6' />
           </button>
           <Link href={overviewHref} className={cn('text-[15px] font-bold tracking-tight text-zinc-950', focusRing)} onClick={closeMenus}>
-            Siu Chi Fai
+            {displayName}
           </Link>
         </div>
         <a href="#contact" className={cn('inline-flex items-center gap-1 text-[15px] font-semibold text-zinc-950', focusRing)} onClick={onContactClick}>
