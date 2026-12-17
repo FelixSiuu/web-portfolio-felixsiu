@@ -24,7 +24,7 @@ function NavIcon({ src, width, height, className }: { src: string; width: number
 }
 
 function pageLinkClass(active: boolean) {
-  return cn('rounded-full px-3 py-1.5 text-sm font-medium', active ? 'bg-zinc-100 text-zinc-900' : 'text-zinc-500')
+  return cn('rounded-sm px-3 py-1.5 text-lg font-medium min-w-20 text-center hover:text-zinc-900', active ? 'bg-zinc-100 text-zinc-900' : 'text-zinc-500')
 }
 
 function LanguageChoice({ item, locale, href, variant, onNavigate }: { item: Locale; locale: Locale; href: string; variant: 'menu' | 'list'; onNavigate: (event: MouseEvent<HTMLAnchorElement>, nextLocale: Locale) => void }) {
@@ -173,43 +173,45 @@ function SiteNavView({ locale, pathname }: { locale: Locale; pathname: string | 
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="hidden h-16 grid-cols-[1fr_auto_1fr] items-center bg-white px-6 md:grid lg:px-10">
-        <Link href={overviewHref} className={cn('justify-self-start text-[15px] font-bold tracking-tight text-zinc-950', focusRing)} onClick={closeMenus}>
-          Siu Chi Fai
-        </Link>
-
-        <nav aria-label={dictionary.nav.primary} className="flex items-center gap-1">
-          <Link href={overviewHref} aria-current={overviewActive ? 'page' : undefined} className={cn(pageLinkClass(overviewActive), focusRing)} onClick={closeMenus}>
-            {dictionary.nav.overview}
+      <div className="hidden bg-white md:block">
+        <div className="w-full max-w-6xl mx-auto h-16 grid-cols-[1fr_auto_1fr] items-center px-4 grid">
+          <Link href={overviewHref} className={cn('justify-self-start text-[15px] font-bold tracking-tight text-zinc-950', focusRing)} onClick={closeMenus}>
+            Siu Chi Fai
           </Link>
-          <Link href={projectsHref} aria-current={projectsActive ? 'page' : undefined} className={cn(pageLinkClass(projectsActive), focusRing)} onClick={closeMenus}>
-            {dictionary.nav.projects}
-          </Link>
-        </nav>
 
-        <div className="flex items-center justify-self-end gap-3">
-          <a href="#contact" className={cn('inline-flex items-center rounded-full bg-zinc-950 px-4 py-1.5 text-sm font-medium text-white hover:bg-zinc-800', focusRing)} onClick={onContactClick}>
-            {dictionary.nav.contact}
-          </a>
-          <div ref={languageRef} className="relative">
-            <button
-              type="button"
-              className={cn('inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-zinc-900 hover:bg-zinc-100', focusRing)}
-              aria-expanded={langOpen}
-              aria-controls="language-menu"
-              onClick={() => setLangOpen((open) => !open)}
-            >
-              <NavIcon src="/images/icon_global.svg" width={16} height={16} />
-              <span>{localeNativeName[locale]}</span>
-              <NavIcon src="/images/icon_chervon.svg" width={10} height={6} className={cn('transition-transform', langOpen && 'rotate-180')} />
-            </button>
-            {langOpen ? (
-              <nav id="language-menu" aria-label={dictionary.nav.languages} className="absolute right-0 top-[calc(100%+0.5rem)] z-20 w-44 rounded-2xl bg-white p-2 shadow-[0_8px_30px_rgba(15,23,42,0.12)] ring-1 ring-black/5">
-                {locales.map((item) => (
-                  <LanguageChoice key={item} item={item} locale={locale} href={languageHref(item)} variant="menu" onNavigate={onLanguageClick} />
-                ))}
-              </nav>
-            ) : null}
+          <nav aria-label={dictionary.nav.primary} className="flex items-center gap-1">
+            <Link href={overviewHref} aria-current={overviewActive ? 'page' : undefined} className={cn(pageLinkClass(overviewActive), focusRing)} onClick={closeMenus}>
+              {dictionary.nav.overview}
+            </Link>
+            <Link href={projectsHref} aria-current={projectsActive ? 'page' : undefined} className={cn(pageLinkClass(projectsActive), focusRing)} onClick={closeMenus}>
+              {dictionary.nav.projects}
+            </Link>
+          </nav>
+
+          <div className="flex items-center justify-self-end gap-3">
+            <a href="#contact" className={cn('inline-flex items-center rounded-full w-22 justify-center bg-zinc-950 px-4 py-1.5 text-sm font-medium text-white hover:bg-zinc-800', focusRing)} onClick={onContactClick}>
+              {dictionary.nav.contact}
+            </a>
+            <div ref={languageRef} className="relative">
+              <button
+                type="button"
+                className={cn('inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-zinc-900 hover:bg-zinc-100 w-30 justify-center', focusRing)}
+                aria-expanded={langOpen}
+                aria-controls="language-menu"
+                onClick={() => setLangOpen((open) => !open)}
+              >
+                <NavIcon src="/images/icon_global.svg" width={16} height={16} />
+                <span>{localeNativeName[locale]}</span>
+                <NavIcon src="/images/icon_chervon.svg" width={10} height={6} className={cn('transition-transform', langOpen && 'rotate-180')} />
+              </button>
+              {langOpen ? (
+                <nav id="language-menu" aria-label={dictionary.nav.languages} className="absolute right-0 top-[calc(100%+0.5rem)] z-20 w-44 rounded-2xl bg-white p-2 shadow-[0_8px_30px_rgba(15,23,42,0.12)] ring-1 ring-black/5">
+                  {locales.map((item) => (
+                    <LanguageChoice key={item} item={item} locale={locale} href={languageHref(item)} variant="menu" onNavigate={onLanguageClick} />
+                  ))}
+                </nav>
+              ) : null}
+            </div>
           </div>
         </div>
       </div>
@@ -217,7 +219,7 @@ function SiteNavView({ locale, pathname }: { locale: Locale; pathname: string | 
       <div className="flex h-16 items-center justify-between bg-white px-4 md:hidden">
         <div className="flex items-center gap-2.5">
           <button type="button" className={cn('inline-flex size-8 items-center justify-center', focusRing)} aria-expanded={mobileOpen} aria-controls="mobile-nav" aria-label={dictionary.nav.openMenu} onClick={() => setMobileOpen(true)}>
-            <NavIcon src="/images/icon_menu.svg" width={16} height={16} />
+            <NavIcon src="/images/icon_menu.svg" width={16} height={16} className='size-6' />
           </button>
           <Link href={overviewHref} className={cn('text-[15px] font-bold tracking-tight text-zinc-950', focusRing)} onClick={closeMenus}>
             Siu Chi Fai
