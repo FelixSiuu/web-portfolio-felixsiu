@@ -16,7 +16,7 @@ export default async function HomeV2Page() {
   const dictionary = getDictionary(locale)
 
   return (
-    <main className="relative flex-1 overflow-hidden px-4 py-12 md:py-16">
+    <main className="relative flex-1 overflow-hidden px-4 pt-4 pb-12 md:pt-6 md:pb-16">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-y-14">
         <section className="portfolio-surface p-7 backdrop-blur md:p-10">
           <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
@@ -24,15 +24,6 @@ export default async function HomeV2Page() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--portfolio-ink-soft)]">{dictionary.home.eyebrow}</p>
               <h1 className="mt-3 text-3xl font-semibold leading-tight text-[var(--portfolio-ink-strong)] md:text-5xl">{dictionary.home.title}</h1>
               <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--portfolio-ink)]">{dictionary.home.description}</p>
-
-              <div className="mt-6 flex flex-wrap gap-3">
-                <a href="#featured-projects" className="rounded-full bg-[var(--portfolio-brand)] px-5 py-2.5 text-sm font-medium text-[var(--portfolio-brand-contrast)] transition hover:bg-[var(--portfolio-brand-strong)]">
-                  {dictionary.home.viewProjects}
-                </a>
-                <a href="#contact" className="rounded-full border border-[var(--portfolio-border)] bg-[var(--portfolio-surface)] px-5 py-2.5 text-sm font-medium text-[var(--portfolio-ink-strong)] transition hover:bg-[var(--portfolio-surface-muted)]">
-                  {dictionary.home.contact}
-                </a>
-              </div>
             </div>
 
             <Suspense fallback={<HeaderFallback />}>

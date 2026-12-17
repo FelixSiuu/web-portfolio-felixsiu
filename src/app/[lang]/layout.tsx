@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono, Noto_Sans, Noto_Sans_SC, Playfair_Display } from 'next/font/google'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 import '../globals.css'
 import ContactMessageForm from '@/components/contactMessageForm'
 import SiteFooter from '@/components/siteFooter'
+import SiteNav, { SiteNavFallback } from '@/components/siteNav'
 import { getDictionary } from '@/i18n/dictionary'
 import { locales, matchLocale, type Locale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
@@ -61,9 +63,12 @@ export default async function RootLayout({ children, params }: LocaleLayoutProps
   const locale = await localeFromParams(params)
 
   return (
-    <html lang={locale} className={cn('h-full', 'antialiased', geistSans.variable, geistMono.variable, 'font-sans', notoSans.variable, notoSansSC.variable, playfairDisplayHeading.variable)}>
+    <html lang={locale} className={cn('h-full scroll-pt-16', 'antialiased', geistSans.variable, geistMono.variable, 'font-sans', notoSans.variable, notoSansSC.variable, playfairDisplayHeading.variable)}>
       <body className="flex min-h-full flex-col">
-        <div className="portfolio-page-bg flex min-h-full flex-1 flex-col">
+        <div className="portfolio-page-bg flex min-h-full flex-1 flex-col pt-16">
+          <Suspense fallback={<SiteNavFallback locale={locale} />}>
+            <SiteNav locale={locale} />
+          </Suspense>
           {children}
           <SiteFooter messageForm={<ContactMessageForm locale={locale} />} />
         </div>

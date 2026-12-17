@@ -25,6 +25,16 @@ export const en = {
     viewProjects: 'View Projects',
     contact: 'Contact'
   },
+  nav: {
+    overview: 'Overview',
+    projects: 'Projects',
+    contact: 'Contact',
+    language: 'Language',
+    primary: 'Primary',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    languages: 'Languages'
+  },
   sections: {
     featuredProjects: 'Featured Projects',
     viewMore: 'View more',

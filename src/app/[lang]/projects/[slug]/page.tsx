@@ -157,7 +157,7 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
 
 export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   return (
-    <main className="flex-1 px-4 py-12 md:py-16">
+    <main className="flex-1 px-4 pt-4 pb-12 md:pt-6 md:pb-16">
       <Suspense fallback={<ProjectDetailFallback />}>
         <ProjectDetailContent params={params} />
       </Suspense>

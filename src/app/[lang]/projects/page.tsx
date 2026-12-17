@@ -39,7 +39,7 @@ export default async function ProjectsPage() {
   const dictionary = getDictionary(locale)
 
   return (
-    <main className="flex-1 px-4 py-12 md:py-16">
+    <main className="flex-1 px-4 pt-4 pb-12 md:pt-6 md:pb-16">
       <div className="mx-auto w-full max-w-6xl space-y-8">
         <Breadcrumb items={[{ label: dictionary.breadcrumbs.home, href: localePath(locale, '/') }, { label: dictionary.breadcrumbs.projects }]} />
         <section className="portfolio-surface p-7 md:p-10">

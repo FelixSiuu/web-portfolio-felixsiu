@@ -17,6 +17,16 @@ export const zhCN = {
     viewProjects: '查看项目',
     contact: '联系'
   },
+  nav: {
+    overview: '首页',
+    projects: '项目',
+    contact: '联系我',
+    language: 'Language',
+    primary: '主导航',
+    openMenu: '打开菜单',
+    closeMenu: '关闭菜单',
+    languages: '语言'
+  },
   sections: {
     featuredProjects: '精选项目',
     viewMore: '查看更多',

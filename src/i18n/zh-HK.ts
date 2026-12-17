@@ -17,6 +17,16 @@ export const zhHK = {
     viewProjects: '查看項目',
     contact: '聯絡'
   },
+  nav: {
+    overview: '首頁',
+    projects: '項目',
+    contact: '聯絡我',
+    language: 'Language',
+    primary: '主要導覽',
+    openMenu: '開啟選單',
+    closeMenu: '關閉選單',
+    languages: '語言'
+  },
   sections: {
     featuredProjects: '精選項目',
     viewMore: '查看更多',
