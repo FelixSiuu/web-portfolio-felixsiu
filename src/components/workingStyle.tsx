@@ -1,11 +1,11 @@
 import { getDictionary } from '@/i18n/dictionary'
-import { resolveLocale } from '@/i18n/locale'
-
-const dictionary = getDictionary(resolveLocale())
+import { getPathLocale } from '@/i18n/path-locale'
 
 const workingStyleKeys = ['architectureFirst', 'performanceByDefault', 'productCollaboration'] as const
 
-export default function WorkingStyle() {
+export default async function WorkingStyle() {
+  const dictionary = getDictionary(await getPathLocale())
+
   return (
     <div className="grid gap-4 md:grid-cols-3">
       {workingStyleKeys.map((key) => {

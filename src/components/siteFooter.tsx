@@ -3,16 +3,15 @@ import Image from 'next/image'
 import { ContactLinksFallback } from '@/components/api-fallbacks'
 import SectionUnavailable from '@/components/section-unavailable'
 import { getDictionary } from '@/i18n/dictionary'
-import { resolveLocale } from '@/i18n/locale'
+import { getPathLocale } from '@/i18n/path-locale'
 import { contactService } from '@/services/myInfo.service'
-
-const dictionary = getDictionary(resolveLocale())
 
 type SiteFooterProps = {
   messageForm?: ReactNode
 }
 
 async function ContactLinks() {
+  const dictionary = getDictionary(await getPathLocale())
   const response = await contactService.getContact()
 
   if (!response.isSuccess) {
@@ -47,7 +46,9 @@ async function ContactLinks() {
   )
 }
 
-export default function SiteFooter({ messageForm }: SiteFooterProps) {
+export default async function SiteFooter({ messageForm }: SiteFooterProps) {
+  const dictionary = getDictionary(await getPathLocale())
+
   return (
     <footer id="contact" className="px-4 pb-12 md:pb-16 bg-[#3d3d45]">
       <div className="mx-auto w-full max-w-6xl">

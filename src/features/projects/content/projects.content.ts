@@ -1,9 +1,10 @@
 import { unstable_rethrow } from 'next/navigation'
 import type { ProjectDetail, ProjectDetailResponse, ProjectListItem, ProjectListResponse } from '@/features/projects/domain/project.types'
+import { localePath, type Locale } from '@/i18n/locale'
 import { PublicApiError } from '@/services/api'
 import { projectsService } from '@/services/myInfo.service'
 
-export const getProjectPath = (slug: string): string => `/projects/${slug}`
+export const getProjectPath = (locale: Locale, slug: string): string => localePath(locale, `/projects/${slug}`)
 
 export type ProjectListResult = {
   items: ProjectListItem[]

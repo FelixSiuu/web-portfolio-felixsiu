@@ -1,5 +1,6 @@
 import { unstable_rethrow } from 'next/navigation'
 import { connection } from 'next/server'
+import { getPathLocale } from '@/i18n/path-locale'
 
 const PUBLIC_API_PREFIX = '/api/v1/public'
 const REQUEST_TIMEOUT_MS = 10_000
@@ -67,7 +68,8 @@ export async function apiGet<T>(path: string, query?: Record<string, QueryValue>
   // Postpone before any network I/O so a build-time prerender cannot bake a failed response.
   await connection()
 
-  const url = buildUrl(path, query)
+  const locale = await getPathLocale()
+  const url = buildUrl(path, { ...query, lang: locale })
   let lastError: unknown
 
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {

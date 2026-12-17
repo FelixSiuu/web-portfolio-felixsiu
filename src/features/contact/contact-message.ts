@@ -1,7 +1,5 @@
 import { getDictionary } from '@/i18n/dictionary'
-import { resolveLocale } from '@/i18n/locale'
-
-const dictionary = getDictionary(resolveLocale())
+import type { Locale } from '@/i18n/locale'
 
 export const NAME_MAX_LENGTH = 80
 export const SUBJECT_MAX_LENGTH = 120
@@ -52,7 +50,8 @@ export const readContactMessageInput = (formData: FormData): ContactMessageInput
   website: String(formData.get('website') ?? '')
 })
 
-export const validateContactMessage = (input: ContactMessageInput): { ok: true; value: ValidContactMessage } | { ok: false; fieldErrors: ContactMessageFieldErrors } => {
+export const validateContactMessage = (input: ContactMessageInput, locale: Locale): { ok: true; value: ValidContactMessage } | { ok: false; fieldErrors: ContactMessageFieldErrors } => {
+  const dictionary = getDictionary(locale)
   const name = input.name.trim()
   const email = input.email.trim()
   const subject = input.subject.trim()

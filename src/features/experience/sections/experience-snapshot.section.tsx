@@ -3,11 +3,10 @@ import { workingExpService } from '@/services/myInfo.service'
 import { mapToExperienceSnapshot } from '@/features/experience/domain/experience-snapshot.model'
 import ExperienceSnapshotCard from '@/features/experience/ui/experience-snapshot-card'
 import { getDictionary } from '@/i18n/dictionary'
-import { resolveLocale } from '@/i18n/locale'
-
-const dictionary = getDictionary(resolveLocale())
+import { getPathLocale } from '@/i18n/path-locale'
 
 export default async function ExperienceSnapshotSection() {
+  const dictionary = getDictionary(await getPathLocale())
   const response = await workingExpService.getWorkingExp()
 
   if (!response.isSuccess) return <SectionUnavailable>{dictionary.unavailable.experience}</SectionUnavailable>

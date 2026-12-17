@@ -4,9 +4,7 @@ import { useActionState, useEffect, useRef, useState } from 'react'
 import { initialContactMessageState, type ContactMessageField } from '@/features/contact/contact-message'
 import { sendContactMessage } from '@/features/contact/send-contact-message'
 import { getDictionary } from '@/i18n/dictionary'
-import { resolveLocale } from '@/i18n/locale'
-
-const dictionary = getDictionary(resolveLocale())
+import type { Locale } from '@/i18n/locale'
 
 const fieldClassName = 'mt-1 w-full rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-sm text-white outline-none placeholder:text-zinc-400 focus-visible:ring-2 focus-visible:ring-white/80 aria-invalid:border-rose-200'
 
@@ -14,7 +12,8 @@ const errorId = (field: ContactMessageField) => `contact-message-${field}-error`
 
 const emptyFields = { name: '', email: '', subject: '', message: '' }
 
-export default function ContactMessageForm() {
+export default function ContactMessageForm({ locale }: { locale: Locale }) {
+  const dictionary = getDictionary(locale)
   const formRef = useRef<HTMLFormElement>(null)
   const [state, formAction, pending] = useActionState(sendContactMessage, initialContactMessageState)
   const [fields, setFields] = useState(emptyFields)
@@ -33,12 +32,13 @@ export default function ContactMessageForm() {
 
   return (
     <form ref={formRef} action={formAction} noValidate className="mt-6 grid gap-4">
+      <input type="hidden" name="locale" value={locale} readOnly />
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field id="contact-message-name" name="name" label={dictionary.contactForm.name} autoComplete="name" value={fields.name} onValueChange={(value) => setFields((current) => ({ ...current, name: value }))} error={state.fieldErrors.name} />
-        <Field id="contact-message-email" name="email" label={dictionary.contactForm.email} type="email" autoComplete="email" value={fields.email} onValueChange={(value) => setFields((current) => ({ ...current, email: value }))} error={state.fieldErrors.email} />
+        <Field id="contact-message-name" name="name" label={dictionary.contactForm.name} autoComplete="name" value={fields.name} onValueChange={(value) => setFields((current) => ({ ...current, name: value }))} error={state.fieldErrors.name} optionalLabel={dictionary.contactForm.optional} />
+        <Field id="contact-message-email" name="email" label={dictionary.contactForm.email} type="email" autoComplete="email" value={fields.email} onValueChange={(value) => setFields((current) => ({ ...current, email: value }))} error={state.fieldErrors.email} optionalLabel={dictionary.contactForm.optional} />
       </div>
-      <Field id="contact-message-subject" name="subject" label={dictionary.contactForm.subject} optional autoComplete="off" value={fields.subject} onValueChange={(value) => setFields((current) => ({ ...current, subject: value }))} error={state.fieldErrors.subject} />
-      <Field id="contact-message-message" name="message" label={dictionary.contactForm.message} multiline autoComplete="off" value={fields.message} onValueChange={(value) => setFields((current) => ({ ...current, message: value }))} error={state.fieldErrors.message} />
+      <Field id="contact-message-subject" name="subject" label={dictionary.contactForm.subject} optional autoComplete="off" value={fields.subject} onValueChange={(value) => setFields((current) => ({ ...current, subject: value }))} error={state.fieldErrors.subject} optionalLabel={dictionary.contactForm.optional} />
+      <Field id="contact-message-message" name="message" label={dictionary.contactForm.message} multiline autoComplete="off" value={fields.message} onValueChange={(value) => setFields((current) => ({ ...current, message: value }))} error={state.fieldErrors.message} optionalLabel={dictionary.contactForm.optional} />
 
       <div className="sr-only" aria-hidden="true">
         <label htmlFor="contact-message-website">{dictionary.contactForm.website}</label>
@@ -74,7 +74,8 @@ function Field({
   type = 'text',
   autoComplete,
   optional = false,
-  multiline = false
+  multiline = false,
+  optionalLabel
 }: {
   id: string
   name: ContactMessageField
@@ -86,6 +87,7 @@ function Field({
   autoComplete: string
   optional?: boolean
   multiline?: boolean
+  optionalLabel: string
 }) {
   const describedBy = error ? errorId(name) : undefined
   const shared = {
@@ -104,7 +106,7 @@ function Field({
     <div>
       <label htmlFor={id} className="text-sm font-medium text-zinc-100">
         {label}
-        {optional ? <span className="ml-2 text-xs font-normal text-zinc-300">{dictionary.contactForm.optional}</span> : null}
+        {optional ? <span className="ml-2 text-xs font-normal text-zinc-300">{optionalLabel}</span> : null}
       </label>
       {multiline ? <textarea {...shared} rows={5} /> : <input {...shared} type={type} />}
       {error ? (
